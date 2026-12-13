@@ -14,7 +14,8 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="css/styles.css?v=20261213">
+    <link rel="stylesheet" href="css/styles.css?v=20261213b">
+    <link rel="stylesheet" href="css/recorrido.css">
 </head>
 <body class="home-page">
     <a href="#contenido" class="skip-link">Saltar al contenido</a>
@@ -41,31 +42,49 @@
     </header>
     <main id="contenido" tabindex="-1">
         <section class="hero" aria-labelledby="heroTitulo">
-            <div class="container hero-layout">
-                <div class="hero-copy">
-                    <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Finanzas con intención</p>
-                    <h1 id="heroTitulo">Tu futuro financiero<br>empieza con <em>un plano.</em></h1>
-                    <p class="hero-subtitle">Ordená tu presente. Proyectá lo que viene.<br>Herramientas para transformar números en decisiones y construir una vida con más libertad.</p>
-                    <div class="hero-actions"><a href="#herramientas" class="cta-button">Encontrá tu herramienta <span aria-hidden="true">↓</span></a><a href="#concepto" class="text-link">Conocé el enfoque <span aria-hidden="true">→</span></a></div>
-                    <p class="hero-note">Un objetivo. Distintos escenarios. Más claridad para decidir.</p>
-                </div>
-                <a href="tools/coast-fire.html" class="hero-feature" aria-label="Calculá tu Coast FIRE: capital necesario hoy para tu retiro">
-                    <div class="feature-top"><span class="feature-kicker">PLANIFICÁ TU LIBERTAD</span><span class="badge badge-new">Nueva herramienta</span></div>
-                    <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg></div>
-                    <h2 id="coastFeatureTitulo">El tiempo también<br>construye patrimonio.</h2>
-                    <p>Descubrí cuánto necesitás invertir hoy para llegar a tu retiro sin nuevos aportes.</p>
-                    <div class="coast-journey" aria-hidden="true">
-                        <div><span class="journey-point"></span><strong>Hoy</strong><small>Tu capital inicial</small></div>
-                        <div><span class="journey-point journey-growing"></span><strong>Tiempo</strong><small>Interés compuesto</small></div>
-                        <div><span class="journey-point journey-goal"></span><strong>Tu retiro</strong><small>Tu objetivo</small></div>
+            <div class="container">
+                <div class="hero-layout">
+                    <div class="hero-copy">
+                        <p class="eyebrow"><span aria-hidden="true"></span> Finanzas con intención</p>
+                        <div class="hero-message">
+                            <div class="hero-intro">
+                                <h1 id="heroTitulo">Tu futuro financiero<br> empieza con <em>un plano.</em></h1>
+                                <p class="hero-subtitle">Ordená tu plata, compará decisiones y proyectá tu retiro con nueve herramientas para diseñar tu futuro.</p>
+                            </div>
+                            <div class="film-story">
+                                <h2><span></span> <em></em></h2>
+                                <p class="hero-subtitle"></p>
+                            </div>
+                        </div>
+                        <div class="hero-actions">
+                            <a href="#herramientas" class="cta-button">Explorá las herramientas <span aria-hidden="true">↓</span></a>
+                            <button type="button" class="text-link" id="watchFilm" aria-pressed="false" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path fill="currentColor" stroke="none" d="M10 7.5 17 12 10 16.5Z"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>Ver recorrido</span></button>
+                        </div>
                     </div>
-                    <div class="feature-action">Calculá tu Coast FIRE <span aria-hidden="true">→</span></div>
-                </a>
+                    <div class="film-art"><canvas id="plan" aria-hidden="true" width="1440" height="1080"></canvas></div>
+                </div>
+                <div class="film-controls" role="group" aria-label="Recorrido por las herramientas" hidden>
+                    <div class="film-track" role="group" aria-label="Elegí una etapa"></div>
+                    <button class="film-toggle" type="button" aria-label="Pausar recorrido">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path class="pause-icon" d="M7 5h3v14H7zm7 0h3v14h-3z"/><path class="play-icon" d="M6 4 20 12 6 20Z"/></svg>
+                    </button>
+                    <div class="film-caption" aria-live="off" aria-atomic="true">
+                        <div class="film-heading"><span class="film-index"></span><a class="film-tool"></a></div>
+                        <p></p>
+                    </div>
+                    <div class="film-actions">
+                        <button type="button" class="film-audio" aria-label="Activar música" aria-pressed="false">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 5 9H2v6h3l6 5z"/><path class="quiet" d="m16 10 5 5m0-5-5 5"/><path class="loud" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg>
+                        </button>
+                        <button type="button" class="film-back" aria-label="Etapa anterior"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+                        <button type="button" class="film-next" aria-label="Etapa siguiente"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+                    </div>
+                </div>
             </div>
         </section>
         <section class="herramientas" id="herramientas" aria-labelledby="herramientasTitulo">
             <div class="container">
-                <div class="section-heading"><div><p class="eyebrow">TU CAJA DE HERRAMIENTAS</p><h2 id="herramientasTitulo">¿Qué querés construir?</h2></div><p>Cada decisión tiene su herramienta.<br>Elegí por dónde empezar.</p></div>
+                <div class="section-heading"><div><p class="eyebrow">TU CAJA DE HERRAMIENTAS</p><h2 id="herramientasTitulo">¿Qué querés construir?</h2></div><a href="tools/coast-fire.html" class="text-link" aria-label="Calculá tu Coast FIRE: capital necesario hoy para tu retiro"><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg> Calculá tu Coast FIRE <span aria-hidden="true">→</span></a></div>
                 <div id="toolDiscovery" class="tool-discovery" hidden>
                     <div class="filter-group" role="group" aria-label="Filtrar herramientas por objetivo">
                         <button type="button" class="filter-button" data-filter="todas" aria-pressed="true">Todas</button>
@@ -149,5 +168,7 @@
     </main>
     <footer class="footer"><div class="container footer-layout"><div><p class="footer-brand">Arquitectura del Dinero<span class="status-dot" aria-hidden="true"></span></p><p class="footer-tagline">Diseñá un sistema. Construí tu libertad.</p></div><div class="footer-right"><p class="footer-disclaimer">Herramientas educativas. Los resultados son estimaciones<br>y no constituyen asesoramiento financiero.</p><a href="https://web.platamia.com.ar" target="_blank" rel="noopener noreferrer">Conocé Plata Mía ↗<span class="sr-only"> (abre en otra pestaña)</span></a></div></div></footer>
     <script src="js/main.js?v=20261213"></script>
+    <script src="js/maqueta.js"></script>
+    <script src="js/recorrido.js"></script>
 </body>
 </html>
