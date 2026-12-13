@@ -1,0 +1,36 @@
+.coast-page .tool-intro { max-width: 1160px; }
+.coast-calculator { max-width: 1160px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.coast-page h2 { font-size: 19px; font-weight: 600; letter-spacing: -0.035em; margin-bottom: 12px; }
+.coast-hint { display: block; color: var(--color-text-secondary); font-size: 12px; line-height: 1.85; }
+.coast-intro { margin-bottom: 24px; }
+.coast-input-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.coast-page .form-group { margin-bottom: 21px; }
+.coast-results { padding: 25px; border: 1px solid #b3e5cc30; border-radius: 12px; background: #10231f60; scroll-margin-top: 100px; }
+.coast-scenarios { display: grid; gap: 13px; margin: 22px 0; }
+.coast-scenario { padding: 18px 20px; border: 1px solid #edce9730; border-left: 3px solid var(--color-warning); border-radius: 8px; background: #edce9705; }
+.coast-optimistic { border-color: #b3e5cc30; border-left-color: var(--color-accent); background: #b3e5cc05; }
+.coast-scenario h3 { font-size: 12px; font-weight: 700; }
+.coast-rate { color: var(--color-text-secondary); font-size: 10px; margin-top: 6px; }
+.coast-amount { color: var(--color-warning); font-size: clamp(1.6rem, 2.7vw, 2.3rem); font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.045em; overflow-wrap: anywhere; margin-top: 9px; line-height: 1.25; }
+.coast-optimistic .coast-amount { color: var(--color-accent); }
+.coast-summary > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 15px; padding: 13px 0; border-bottom: 1px solid #ffffff0c; font-size: 11px; }
+.coast-summary dt { color: var(--color-text-secondary); }
+.coast-summary dd { text-align: right; font-weight: 700; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.coast-explanation { margin: 20px 0 15px; font-size: 12px; line-height: 1.85; }
+.coast-method { max-width: 900px; margin: 40px auto 0; }
+.coast-method > p { margin-bottom: 16px; font-size: 12px; color: var(--color-text-secondary); }
+.coast-method .coast-formula { color: var(--color-accent); padding: 16px 20px; border: 1px solid #b3e5cc20; border-radius: 8px; background: #b3e5cc05; overflow-wrap: anywhere; }
+.coast-method sup { margin-left: 3px; }
+@media (max-width: 960px) {
+    .coast-calculator { grid-template-columns: 1fr; max-width: 700px; gap: 28px; }
+    .coast-page .tool-intro { max-width: 700px; }
+    .coast-method { max-width: 700px; }
+    .coast-amount { font-size: 30px; }
+}
+@media (max-width: 540px) {
+    .coast-calculator { padding: 20px; }
+    .coast-input-grid { grid-template-columns: 1fr; gap: 0; }
+    .coast-results { padding: 18px; }
+    .coast-scenario { padding: 15px; }
+    .coast-amount { font-size: 27px; }
+}

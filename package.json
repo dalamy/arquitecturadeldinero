@@ -1,0 +1,16 @@
+{
+  "name": "arquitecturadeldinero",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "node --test tests/coast-fire.test.js",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:report": "playwright show-report output/playwright/report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "chart.js": "4.4.0"
+  }
+}

@@ -35,7 +35,8 @@ function generarGrafico() {
     const promedio = ultimos10.reduce((a, b) => a + b, 0) / ultimos10.length;
     document.getElementById('promedio10').textContent = promedio.toFixed(2) + '%';
 
-    const inflacionAcumuladaFinal = datosParaGrafico[datosParaGrafico.length - 1];
+    const serieAcumulada = calcularInflacionAcumulada(datos.tasas);
+    const inflacionAcumuladaFinal = serieAcumulada[serieAcumulada.length - 1];
     document.getElementById('acumuladaTotal').textContent = inflacionAcumuladaFinal.toFixed(2) + '%';
 
     crearGrafico(datos.anos, datosParaGrafico, labelGrafico);
@@ -54,6 +55,7 @@ function calcularInflacionAcumulada(tasasAnuales) {
 }
 
 function crearGrafico(labels, data, label) {
+    if (!window.FinanceUtils.chartAvailable('inflacionChart')) return;
     const ctx = document.getElementById('inflacionChart').getContext('2d');
 
     if (inflacionChart) {
@@ -120,4 +122,6 @@ function crearGrafico(labels, data, label) {
 }
 
 // Generar gráfico inicial
+document.getElementById('pais').addEventListener('change', generarGrafico);
+document.getElementById('tipoGrafico').addEventListener('change', generarGrafico);
 generarGrafico();

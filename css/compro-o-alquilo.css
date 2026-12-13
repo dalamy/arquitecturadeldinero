@@ -1,0 +1,20 @@
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.form-grid .form-group { margin-bottom: 0; }
+.form-grid .full { grid-column: 1 / -1; }
+.section-title { margin: 0 0 20px; font-size: 15px; font-weight: 600; letter-spacing: -0.02em; }
+.section-title.buy { color: #a2c6ec; }
+.section-title.rent { color: var(--color-accent); }
+.section-title.general { color: var(--color-text); }
+.help { display: block; color: var(--color-text-secondary); font-size: 11px; line-height: 1.65; }
+.mini-grid, .comparison-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 20px 0; }
+.mini-grid > div { min-width: 0; }
+.comparison-cards p { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; letter-spacing: -0.035em; }
+.comparison-cards small { line-height: 1.7; display: block; }
+.analysis-details { margin: 24px 0; border: 1px solid var(--color-border); border-radius: 8px; padding: 0 16px; }
+.analysis-details summary { cursor: pointer; padding: 16px 0; color: var(--color-accent); font-size: 12px; font-weight: 600; }
+.mini-grid .result-item { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.mini-grid .result-value { font-size: 12px; }
+#interpretacionTexto { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+    .form-grid, .mini-grid, .comparison-cards { grid-template-columns: 1fr; }
+}

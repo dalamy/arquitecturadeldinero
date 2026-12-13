@@ -2,6 +2,7 @@ let retiroChart = null;
 
 document.getElementById('retiroForm').addEventListener('submit', function(e) {
     e.preventDefault();
+    window.FinanceUtils.clearFormError(this);
 
     const gastoMensual = parseFloat(document.getElementById('gastoMensual').value);
     const tasaRetiro = parseFloat(document.getElementById('tasaRetiro').value);
@@ -62,6 +63,7 @@ function simularRetiro(capital, gastoMensualInicial, rendimientoAnual, inflacion
 }
 
 function createChart(timeline) {
+    if (!window.FinanceUtils.chartAvailable('retiroChart')) return;
     const ctx = document.getElementById('retiroChart').getContext('2d');
 
     const labels = timeline.map(item => `Año ${item.year}`);

@@ -10,6 +10,29 @@ Sitio web estático tipo hub que centraliza herramientas de finanzas personales,
 
 Arquitectura del Dinero propone tratar las finanzas personales como un sistema: con estructura, métricas, simulaciones y decisiones conscientes.
 
+## Experiencia de uso
+
+- Portada con catálogo de 9 herramientas, búsqueda que admite texto sin tildes y filtros por objetivo.
+- Coast FIRE accesible desde la navegación principal, el destacado de la portada y su tarjeta del catálogo.
+- Diseño compartido en las 6 herramientas internas: formularios adaptables, foco visible y enlaces para seguir explorando.
+- Mensajes de validación junto a los campos y aviso cuando los resultados necesitan recalcularse.
+- Navegación por teclado, acceso directo al contenido y respeto por la preferencia de movimiento reducido.
+- El catálogo funciona sin JavaScript. Si no carga Chart.js, se conservan los resultados numéricos.
+
+Las herramientas externas mantienen sus destinos y se identifican con ↗; abren en otra pestaña.
+Las series históricas locales abarcan 2014–2024 y muestran explícitamente ese período.
+La validación del rediseño está detallada en `TESTING.md`.
+
+## Pruebas automatizadas
+
+```powershell
+npm ci
+npx playwright install chromium
+npm test
+```
+
+Incluye 6 pruebas unitarias y 96 ejecuciones E2E en escritorio y móvil para las seis herramientas internas y la navegación. Las pruebas se ejecutan manualmente; el servidor de pruebas arranca automáticamente al iniciarlas. Reportes: `npm run test:e2e:report`. Cobertura y comandos en [TESTING.md](TESTING.md).
+
 ## 🧰 Herramientas incluidas
 
 ### 1. 💰 Plata Mía ⭐
@@ -50,6 +73,20 @@ Convertí valores del pasado a precios actuales:
 - Soporta pesos argentinos (ARS) y dólares (USD)
 - Calculá inflación acumulada entre años
 - Visualizá el impacto real de la inflación
+
+### 🌱 Coast FIRE
+Calculá cuánto capital necesitás tener invertido hoy para llegar a tu retiro sin nuevos aportes:
+- Jubilación mensual deseada y tasa de retiro anual editable (4% por defecto).
+- Edad actual y edad de retiro.
+- CAGR real pesimista y optimista editables (6% y 8% por defecto).
+- Dos capitales Coast FIRE y el capital objetivo al retirarte, en la misma moneda y a valor de hoy.
+- Acceso independiente desde el inicio: `tools/coast-fire.html`.
+
+Fórmula: `capital de retiro = ingreso mensual × 12 / (tasa de retiro / 100)`;
+`Coast FIRE = capital de retiro / (1 + CAGR / 100) ^ (edad de retiro − edad actual)`.
+Los CAGR deben descontar inflación, costos e impuestos. Se supone que no hay aportes ni retiros hasta jubilarse.
+
+Pruebas del cálculo, sin dependencias: `node --test tests/coast-fire.test.js`.
 
 ## 🚀 Deploy en GitHub Pages
 
@@ -126,9 +163,9 @@ Edita las variables CSS en `css/styles.css`:
 
 ```css
 :root {
-    --color-primary: #3b82f6;    /* Azul principal */
-    --color-accent: #10b981;     /* Verde acento */
-    --color-bg: #0f0f0f;         /* Fondo oscuro */
+    --color-primary: #b3e5cc;    /* Verde salvia */
+    --color-accent: #b3e5cc;     /* Acciones y resultados */
+    --color-bg: #101b24;         /* Fondo oscuro */
     /* ... más variables */
 }
 ```

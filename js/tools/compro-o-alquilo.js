@@ -2,6 +2,7 @@ let comparacionChart = null;
 
 document.getElementById('comparacionForm').addEventListener('submit', function(e) {
     e.preventDefault();
+    window.FinanceUtils.clearFormError(this);
 
     const valorPropiedad = parseFloat(document.getElementById('valorPropiedad').value);
     const pagoInicial = parseFloat(document.getElementById('pagoInicial').value);
@@ -18,11 +19,11 @@ document.getElementById('comparacionForm').addEventListener('submit', function(e
     const anos = parseInt(document.getElementById('anos').value);
 
     if (pagoInicial > valorPropiedad) {
-        alert('El anticipo no puede ser mayor al valor de la propiedad.');
+        window.FinanceUtils.showFormError(this, 'El anticipo no puede ser mayor al valor de la propiedad.', 'pagoInicial');
         return;
     }
     if (anos <= 0) {
-        alert('El período debe ser mayor a 0.');
+        window.FinanceUtils.showFormError(this, 'El período debe ser mayor a 0.', 'anos');
         return;
     }
 
@@ -76,9 +77,11 @@ document.getElementById('comparacionForm').addEventListener('submit', function(e
     document.getElementById('factorApreciacion').textContent = factorAprec.toFixed(4) + 'x';
 
     const diferencia = Math.abs(resultado.compra.patrimonioFinal - resultado.alquiler.capitalFinal);
-    const mejorOpcion = resultado.compra.patrimonioFinal > resultado.alquiler.capitalFinal
-        ? 'Comprar'
-        : 'Alquilar + Invertir';
+    const mejorOpcion = diferencia < 0.005
+        ? 'Empate'
+        : resultado.compra.patrimonioFinal > resultado.alquiler.capitalFinal
+            ? 'Comprar'
+            : 'Alquilar + Invertir';
 
     document.getElementById('mejorOpcion').textContent = mejorOpcion;
     document.getElementById('diferencia').textContent = window.FinanceUtils.formatCurrency(diferencia);
@@ -96,7 +99,14 @@ function generarInterpretacion(resultado, mejorOpcion, diferencia, anos, valorPr
     const totalPagadoAlquiler = resultado.alquiler.totalPagadoAlquiler;
     const valorCasaFinal = resultado.compra.valorCasaFinal;
     const inversionComprar = resultado.compra.inversionFinal;
-    const porcentajeDiferencia = ((diferencia / Math.max(patrimonioCompra, capitalAlquiler)) * 100).toFixed(1);
+    const mayorPatrimonio = Math.max(patrimonioCompra, capitalAlquiler);
+    const porcentajeDiferencia = mayorPatrimonio > 0 ? ((diferencia / mayorPatrimonio) * 100).toFixed(1) : '0.0';
+
+    if (mejorOpcion === 'Empate') {
+        document.getElementById('interpretacionTexto').innerHTML =
+            `<strong>Ambos escenarios proyectan el mismo patrimonio</strong> de ${window.FinanceUtils.formatCurrency(patrimonioCompra)} a ${anos} años, redondeado a centavos. Considerá también la liquidez y los costos de cada alternativa.`;
+        return;
+    }
 
     let interpretacion = '';
 
@@ -260,6 +270,7 @@ function simularComparacion(params) {
 }
 
 function createChart(timelineCompra, timelineAlquiler) {
+    if (!window.FinanceUtils.chartAvailable('comparacionChart')) return;
     const ctx = document.getElementById('comparacionChart').getContext('2d');
 
     const labels = timelineCompra.map(item => `Año ${item.year}`);

@@ -15,3 +15,9 @@ Thumbs.db
 # Archivos temporales
 *.tmp
 *.temp
+
+# Dependencias y resultados de pruebas
+node_modules/
+output/playwright/
+playwright-report/
+test-results/

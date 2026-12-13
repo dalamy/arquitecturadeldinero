@@ -7,30 +7,38 @@
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/styles.css?v=20261213">
 </head>
 <body class="tool-page">
+    <a href="#contenido" class="skip-link">Saltar al contenido</a>
     <!-- Header -->
     <header class="tool-header">
         <div class="container">
-            <a href="../index.html" class="back-link">← Volver al inicio</a>
-            <h1>Conversor de Inflación</h1>
+            <a href="../index.html" class="brand" aria-label="Arquitectura del Dinero, inicio"><span class="brand-mark" aria-hidden="true">A<span>↗</span></span><span>Arquitectura<span class="brand-second">del Dinero</span></span></a>
+            <nav class="tool-nav" aria-label="Navegación principal">
+                <a href="../index.html#herramientas" class="back-link">← Herramientas</a>
+                <a href="coast-fire.html">Coast FIRE</a>
+                <a href="../index.html#concepto" class="nav-secondary">El enfoque</a>
+            </nav>
         </div>
     </header>
 
     <!-- Content -->
-    <main class="tool-content">
+    <main id="contenido" class="tool-content" tabindex="-1">
         <div class="container">
-            <h2 class="tool-title">Conversor de Inflación</h2>
+            <div class="tool-intro"><p class="eyebrow">PONÉ TUS MONTOS EN PERSPECTIVA</p>
+            <h1 class="tool-title">Conversor de Inflación</h1>
             <p class="tool-description">
-                Convertí valores del pasado a precios actuales considerando la inflación en pesos argentinos o dólares estadounidenses.
+                Compará el poder de compra entre dos años de la serie, en pesos argentinos o dólares estadounidenses.
             </p>
+            </div>
 
             <div class="calculator">
+                <p class="data-note">Serie educativa aproximada: 2014–2024. Elegí un año de destino dentro de ese período.</p>
                 <form id="conversorForm">
                     <div class="form-group">
                         <label for="monto">Monto original</label>
-                        <input type="number" id="monto" value="100000" min="0" step="100" required>
+                        <input type="number" id="monto" value="100000" min="0" step="any" required>
                     </div>
 
                     <div class="form-group">
@@ -58,14 +66,12 @@
                     <button type="submit" class="calculate-button">Convertir</button>
                 </form>
 
-                <div id="results" class="results hidden">
+                <div id="results" role="region" aria-label="Resultados de la simulación" tabindex="-1" class="results hidden">
                     <h3>Resultado</h3>
                     
-                    <div style="text-align: center; padding: 2rem; background: rgba(59, 130, 246, 0.1); border-radius: 8px; margin-bottom: 2rem;">
-                        <p style="font-size: 0.9rem; color: #a0a0a0; margin-bottom: 0.5rem;" id="textoOrigen">-</p>
-                        <p style="font-size: 2.5rem; font-weight: 700; color: #3b82f6; margin: 1rem 0;">↓</p>
-                        <p style="font-size: 0.9rem; color: #a0a0a0; margin-bottom: 0.5rem;" id="textoDestino">-</p>
-                        <p style="font-size: 2rem; font-weight: 700; color: #10b981;" id="montoConvertido">-</p>
+                    <div class="conversion-highlight">
+                        <p id="textoOrigen">-</p><p class="conversion-arrow" aria-hidden="true">↓</p>
+                        <p id="textoDestino">-</p><p id="montoConvertido">-</p>
                     </div>
 
                     <div class="result-item">
@@ -81,18 +87,19 @@
                         <span class="result-value" id="inflacionPromedio">-</span>
                     </div>
 
-                    <div style="margin-top: 2rem; padding: 1rem; background: rgba(255, 255, 255, 0.03); border-radius: 8px;">
+                    <div class="explanation-panel">
                         <h4 style="margin-bottom: 1rem;">¿Qué significa esto?</h4>
-                        <div style="font-size: 0.95rem; color: #a0a0a0; line-height: 1.8;">
+                        <div style="font-size: 0.95rem; color: var(--color-text-secondary); line-height: 1.8;">
                             <p>El monto original perdió poder adquisitivo debido a la inflación. 
-                            Para tener el mismo poder de compra hoy, necesitarías el monto actualizado.</p>
+                            Para tener el mismo poder de compra en el año de destino, necesitarías el monto convertido.</p>
                             <p style="margin-top: 1rem;"><strong>Ejemplo:</strong> Si en 2014 algo costaba $100, 
-                            con inflación acumulada, hoy costaría mucho más para representar el mismo valor real.</p>
+                            el monto equivalente en otro año depende de la inflación acumulada entre ambos.</p>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+        <div class="container"><nav class="tool-related" aria-label="Seguí explorando"><span>Seguí diseñando tu sistema</span><a href="coast-fire.html">Calculá tu Coast FIRE →</a><a href="../index.html#herramientas">Todas las herramientas →</a></nav><noscript><p class="form-error">Activá JavaScript para usar esta herramienta.</p></noscript></div>
     </main>
 
     <!-- Footer -->
@@ -104,7 +111,7 @@
         </div>
     </footer>
 
-    <script src="../js/main.js"></script>
-    <script src="../js/tools/conversor-inflacion.js"></script>
+    <script src="../js/main.js?v=20261213"></script>
+    <script src="../js/tools/conversor-inflacion.js?v=20261213"></script>
 </body>
 </html>

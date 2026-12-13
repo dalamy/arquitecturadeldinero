@@ -1,3 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <text y=".9em" font-size="90">🏗️</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#101b24"/>
+  <path d="M14 49 29 15l15 34M20 36h18M42 15h10v10M39 28l13-13" fill="none" stroke="#b3e5cc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

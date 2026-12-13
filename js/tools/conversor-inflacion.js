@@ -36,6 +36,7 @@ poblarAnos();
 
 document.getElementById('conversorForm').addEventListener('submit', function(e) {
     e.preventDefault();
+    window.FinanceUtils.clearFormError(this);
 
     const monto = parseFloat(document.getElementById('monto').value);
     const moneda = document.getElementById('moneda').value;
@@ -43,7 +44,7 @@ document.getElementById('conversorForm').addEventListener('submit', function(e) 
     const anoDestino = parseInt(document.getElementById('anoDestino').value);
 
     if (anoOrigen >= anoDestino) {
-        alert('El año destino debe ser posterior al año origen');
+        window.FinanceUtils.showFormError(this, 'El año destino debe ser posterior al año origen.', 'anoDestino');
         return;
     }
 
@@ -63,7 +64,7 @@ document.getElementById('conversorForm').addEventListener('submit', function(e) 
 
     const simbolo = moneda === 'ARS' ? '$' : 'US$';
 
-    document.getElementById('textoOrigen').textContent = `En ${anoOrigen} tenías`;
+    document.getElementById('textoOrigen').textContent = `En ${anoOrigen}: ${window.FinanceUtils.formatCurrency(monto, moneda)}`;
     document.getElementById('textoDestino').textContent = `En ${anoDestino} equivale a`;
     document.getElementById('montoConvertido').textContent =
         `${simbolo} ${montoConvertido.toLocaleString('es-AR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Coast FIRE | Arquitectura del Dinero</title>
+    <meta name="description" content="Calculá cuánto capital necesitás tener invertido hoy para alcanzar tu retiro sin nuevos aportes, con dos escenarios de crecimiento.">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/styles.css?v=20261213">
+    <link rel="stylesheet" href="../css/coast-fire.css?v=20261213">
+</head>
+<body class="tool-page coast-page">
+    <a href="#contenido" class="skip-link">Saltar al contenido</a>
+    <header class="tool-header">
+        <div class="container">
+            <a href="../index.html" class="brand" aria-label="Arquitectura del Dinero, inicio"><span class="brand-mark" aria-hidden="true">A<span>↗</span></span><span>Arquitectura<span class="brand-second">del Dinero</span></span></a>
+            <nav class="tool-nav" aria-label="Navegación principal">
+                <a href="../index.html#herramientas" class="back-link">← Herramientas</a>
+                <a href="coast-fire.html" aria-current="page">Coast FIRE</a>
+                <a href="../index.html#concepto" class="nav-secondary">El enfoque</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="contenido" class="tool-content" tabindex="-1">
+        <div class="container">
+            <div class="tool-intro"><p class="eyebrow">LIBERTAD FINANCIERA</p>
+            <h1 class="tool-title">Coast FIRE</h1>
+            <p class="tool-description">Juntá el capital hoy. Dejá que el tiempo haga el resto.<br>
+                Estimá cuánto necesitás tener invertido para llegar a tu retiro sin nuevos aportes.</p>
+            </div>
+
+            <div class="calculator coast-calculator">
+                <form id="coastFireForm" novalidate>
+                    <h2>Diseñá tu retiro</h2>
+                    <p class="coast-hint coast-intro">Usá la moneda que prefieras: todos los resultados estarán en esa misma moneda y a valor de hoy.</p>
+
+                    <div class="form-group">
+                        <label for="ingresoMensual">Jubilación mensual deseada ($)</label>
+                        <input type="number" id="ingresoMensual" name="monthlyIncome" value="1000" min="0.01" step="any" required aria-describedby="ingresoAyuda">
+                        <small id="ingresoAyuda" class="coast-hint">El ingreso mensual que querés obtener de tus inversiones.</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="tasaRetiro">Tasa de retiro anual (%)</label>
+                        <input type="number" id="tasaRetiro" name="withdrawalRate" value="4" min="0.01" max="100" step="any" required aria-describedby="retiroAyuda">
+                        <small id="retiroAyuda" class="coast-hint">Partimos de la regla del 4%. Podés cambiarla.</small>
+                    </div>
+
+                    <div class="coast-input-grid">
+                        <div class="form-group">
+                            <label for="edadActual">Tu edad actual</label>
+                            <input type="number" id="edadActual" name="currentAge" value="30" min="0" max="120" step="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edadRetiro">Edad de retiro</label>
+                            <input type="number" id="edadRetiro" name="retirementAge" value="65" min="0" max="120" step="1" required>
+                        </div>
+                    </div>
+
+                    <div class="coast-input-grid">
+                        <div class="form-group">
+                            <label for="cagrPesimista">CAGR pesimista (%)</label>
+                            <input type="number" id="cagrPesimista" name="pessimisticRate" value="6" min="-99.99" max="100" step="any" required aria-describedby="cagrAyuda">
+                        </div>
+                        <div class="form-group">
+                            <label for="cagrOptimista">CAGR optimista (%)</label>
+                            <input type="number" id="cagrOptimista" name="optimisticRate" value="8" min="-99.99" max="100" step="any" required aria-describedby="cagrAyuda">
+                        </div>
+                    </div>
+                    <p id="cagrAyuda" class="coast-hint coast-intro">CAGR es la tasa de crecimiento anual compuesta. Ingresá tasas reales (descontando inflación) y netas de costos e impuestos para trabajar en dinero de hoy. El 6% y el 8% son supuestos editables.</p>
+
+                    <p id="coastError" class="coast-error hidden" role="alert"></p>
+                    <button type="submit" class="calculate-button">Calcular Coast FIRE</button>
+                </form>
+
+                <section id="coastResults" class="coast-results hidden" tabindex="-1" aria-labelledby="resultadosTitulo" aria-live="polite" aria-atomic="true">
+                    <h2 id="resultadosTitulo">Tu número Coast FIRE hoy</h2>
+                    <p class="coast-hint">Capital que necesitás tener invertido hoy, sin aportar ni retirar hasta tu jubilación.</p>
+
+                    <div class="coast-scenarios">
+                        <article class="coast-scenario coast-pessimistic">
+                            <h3>Escenario pesimista</h3>
+                            <p id="tasaPesimista" class="coast-rate"></p>
+                            <p id="coastPesimista" class="coast-amount"></p>
+                        </article>
+                        <article class="coast-scenario coast-optimistic">
+                            <h3>Escenario optimista</h3>
+                            <p id="tasaOptimista" class="coast-rate"></p>
+                            <p id="coastOptimista" class="coast-amount"></p>
+                        </article>
+                    </div>
+
+                    <dl class="coast-summary">
+                        <div><dt>Tiempo de crecimiento</dt><dd id="anosCrecimiento"></dd></div>
+                        <div><dt>Capital objetivo al retirarte</dt><dd id="capitalObjetivo"></dd></div>
+                        <div><dt>Ingreso anual deseado</dt><dd id="ingresoAnual"></dd></div>
+                    </dl>
+                    <p id="coastExplicacion" class="coast-explanation"></p>
+                    <p class="coast-hint">Coast FIRE implica que tus inversiones pueden crecer hasta el objetivo sin más aportes. Hasta retirarte, necesitás cubrir tus gastos con otros ingresos.</p>
+                </section>
+            </div>
+
+            <section class="coast-method" aria-labelledby="comoCalculamos">
+                <h2 id="comoCalculamos">¿Cómo se calcula?</h2>
+                <p>Primero calculamos el capital objetivo de retiro según tu ingreso anual y tu tasa de retiro. Después lo descontamos por los años de crecimiento de cada escenario.</p>
+                <p class="coast-formula">Capital de retiro = ingreso mensual × 12 ÷ (tasa de retiro / 100)</p>
+                <p class="coast-formula">Coast FIRE hoy = capital de retiro ÷ (1 + CAGR / 100)<sup>años hasta el retiro</sup></p>
+                <p class="coast-hint">El modelo supone crecimiento compuesto constante y no simula las fluctuaciones del mercado ni el período de retiros. La tasa de retiro es un supuesto y no garantiza que el capital alcance.</p>
+            </section>
+            <noscript><p class="coast-error">Activá JavaScript para usar la calculadora Coast FIRE.</p></noscript>
+        </div>
+        <div class="container"><nav class="tool-related" aria-label="Seguí explorando"><span>Seguí diseñando tu sistema</span><a href="interes-compuesto.html">Simulá tu inversión →</a><a href="../index.html#herramientas">Todas las herramientas →</a></nav></div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-disclaimer">Herramienta educativa. Los resultados son estimaciones y no constituyen asesoramiento financiero.</p>
+        </div>
+    </footer>
+    <script src="../js/main.js?v=20261213"></script>
+    <script src="../js/tools/coast-fire.js?v=20261213"></script>
+</body>
+</html>

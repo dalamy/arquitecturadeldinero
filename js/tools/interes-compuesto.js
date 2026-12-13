@@ -2,6 +2,7 @@ let growthChart = null;
 
 document.getElementById('compoundForm').addEventListener('submit', function(e) {
     e.preventDefault();
+    window.FinanceUtils.clearFormError(this);
 
     const capitalInicial = parseFloat(document.getElementById('capitalInicial').value);
     const aporteMensual = parseFloat(document.getElementById('aporteMensual').value);
@@ -22,7 +23,7 @@ document.getElementById('compoundForm').addEventListener('submit', function(e) {
     document.getElementById('interesesGanados').textContent =
         window.FinanceUtils.formatCurrency(resultado.totalInterest);
 
-    const rendimientoPorcentaje = (resultado.totalInterest / resultado.totalContributions) * 100;
+    const rendimientoPorcentaje = resultado.totalContributions > 0 ? (resultado.totalInterest / resultado.totalContributions) * 100 : 0;
     document.getElementById('rendimiento').textContent =
         `${rendimientoPorcentaje.toFixed(2)}%`;
 
@@ -31,6 +32,7 @@ document.getElementById('compoundForm').addEventListener('submit', function(e) {
 });
 
 function createChart(timeline) {
+    if (!window.FinanceUtils.chartAvailable('growthChart')) return;
     const ctx = document.getElementById('growthChart').getContext('2d');
 
     const filteredTimeline = timeline.filter((item, index) => index % 12 === 0);

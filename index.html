@@ -3,135 +3,151 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arquitectura del Dinero - Diseñá tu sistema financiero personal</title>
-    <meta name="description" content="Herramientas para diseñar, medir y optimizar tu sistema financiero personal. El dinero no se administra: se diseña.">
+    <meta name="theme-color" content="#101b24">
+    <title>Arquitectura del Dinero — Diseñá tu futuro financiero</title>
+    <meta name="description" content="Un lugar para ordenar tus finanzas, proyectar tus inversiones y diseñar tu retiro. Explorá las herramientas de Arquitectura del Dinero.">
     <meta property="og:title" content="Arquitectura del Dinero">
-    <meta property="og:description" content="Diseñá, medí y optimizá tu sistema financiero personal. Herramientas educativas de finanzas personales.">
+    <meta property="og:description" content="El dinero no se administra: se diseña. Herramientas para tomar decisiones con más claridad.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://arquitecturadeldinero.com.ar/">
-    <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net">
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles.css?v=20261213">
 </head>
-<body>
-    <!-- Hero Section -->
-    <header class="hero">
-        <div class="container">
-            <h1 class="hero-title">Arquitectura del Dinero</h1>
-            <p class="hero-subtitle">Diseñá, medí y optimizá tu sistema financiero personal</p>
-            <a href="#herramientas" class="cta-button">Explorar herramientas</a>
+<body class="home-page">
+    <a href="#contenido" class="skip-link">Saltar al contenido</a>
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 7H5a2 2 0 0 1 0-4h13v4M3 5v14a2 2 0 0 0 2 2h15V7M20 11h-5v6h5M16 14h1"/></symbol>
+        <symbol id="i-growth" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l5-5 4 3 5-7M16 6h5v5"/></symbol>
+        <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+        <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9M12 16C5 16 3 12 3 6c6 0 9 3 9 8M12 12c0-6 3-9 9-9 0 6-3 9-9 9M7 21h10"/></symbol>
+        <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7M5 9v12h14V9M9 21v-8h6v8"/></symbol>
+        <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 21V11h4v10M10 21V7h4v14M16 21V3h4v18"/></symbol>
+        <symbol id="i-exchange" viewBox="0 0 24 24"><path d="M4 7h16M16 3l4 4-4 4M20 17H4M8 13l-4 4 4 4"/></symbol>
+        <symbol id="i-flow" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="6" rx="1"/><path d="M12 8v5M4 17v-4h16v4"/><rect x="1" y="17" width="6" height="5" rx="1"/><rect x="17" y="17" width="6" height="5" rx="1"/></symbol>
+        <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V4h7l3 3h8v14H3V7ZM3 10h18"/></symbol>
+    </svg>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="brand" aria-label="Arquitectura del Dinero, inicio"><span class="brand-mark" aria-hidden="true">A<span>↗</span></span><span>Arquitectura<span class="brand-second">del Dinero</span></span></a>
+            <nav class="main-nav" aria-label="Navegación principal">
+                <a href="#herramientas">Herramientas</a>
+                <a href="#concepto" class="nav-secondary">El enfoque</a>
+                <a href="tools/coast-fire.html" class="nav-cta">Coast FIRE <span aria-hidden="true">→</span></a>
+            </nav>
         </div>
     </header>
-
-    <main>
-    <!-- Concepto Section -->
-    <section class="concepto">
-        <div class="container">
-            <h2>El concepto</h2>
-            <p class="concepto-texto">
-                Así como una casa necesita planos, tus finanzas también.<br>
-                <strong>El dinero no se administra: se diseña.</strong><br><br>
-                Estas herramientas te ayudan a pensar, simular y tomar mejores decisiones financieras 
-                aplicando ingeniería a tu vida diaria.
-            </p>
-        </div>
-    </section>
-
-    <!-- Herramientas Section -->
-    <section class="herramientas" id="herramientas">
-        <div class="container">
-            <h2>Herramientas</h2>
-            <div class="tools-grid">
-                
-                <!-- Plata Mía - Destacada -->
-                <div class="tool-card featured">
-                    <div class="card-badge">⭐ Herramienta principal</div>
-                    <div class="card-icon">
-                        <img src="https://www.platamia.com.ar/assets/plata_mia_logo.png" alt="Plata Mía" class="plata-logo"
-                             onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
-                        <span style="display:none; font-size:2rem;">💰</span>
+    <main id="contenido" tabindex="-1">
+        <section class="hero" aria-labelledby="heroTitulo">
+            <div class="container hero-layout">
+                <div class="hero-copy">
+                    <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Finanzas con intención</p>
+                    <h1 id="heroTitulo">Tu futuro financiero<br>empieza con <em>un plano.</em></h1>
+                    <p class="hero-subtitle">Ordená tu presente. Proyectá lo que viene.<br>Herramientas para transformar números en decisiones y construir una vida con más libertad.</p>
+                    <div class="hero-actions"><a href="#herramientas" class="cta-button">Encontrá tu herramienta <span aria-hidden="true">↓</span></a><a href="#concepto" class="text-link">Conocé el enfoque <span aria-hidden="true">→</span></a></div>
+                    <p class="hero-note">Un objetivo. Distintos escenarios. Más claridad para decidir.</p>
+                </div>
+                <a href="tools/coast-fire.html" class="hero-feature" aria-label="Calculá tu Coast FIRE: capital necesario hoy para tu retiro">
+                    <div class="feature-top"><span class="feature-kicker">PLANIFICÁ TU LIBERTAD</span><span class="badge badge-new">Nueva herramienta</span></div>
+                    <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg></div>
+                    <h2 id="coastFeatureTitulo">El tiempo también<br>construye patrimonio.</h2>
+                    <p>Descubrí cuánto necesitás invertir hoy para llegar a tu retiro sin nuevos aportes.</p>
+                    <div class="coast-journey" aria-hidden="true">
+                        <div><span class="journey-point"></span><strong>Hoy</strong><small>Tu capital inicial</small></div>
+                        <div><span class="journey-point journey-growing"></span><strong>Tiempo</strong><small>Interés compuesto</small></div>
+                        <div><span class="journey-point journey-goal"></span><strong>Tu retiro</strong><small>Tu objetivo</small></div>
                     </div>
-                    <h3>Plata Mía</h3>
-                    <p>Aplicá el sistema completo de Arquitectura del Dinero en tu día a día. Sin conexión a bancos, privacidad total. Input manual = conciencia financiera.</p>
-                    <a href="https://web.platamia.com.ar" target="_blank" class="tool-button">Abrir herramienta</a>
-                </div>
-
-                <!-- Interés Compuesto -->
-                <div class="tool-card">
-                    <div class="card-icon">📈</div>
-                    <h3>Cálculo de Inversión</h3>
-                    <p>Simulá cómo crece una inversión en el tiempo considerando capital inicial, aportes mensuales y tasa de interés.</p>
-                    <a href="https://dalamy.github.io/inversioninterescompuesto/" target="_blank" class="tool-button">Abrir herramienta</a>
-                </div>
-
-                <!-- Cálculo de Retiro -->
-                <div class="tool-card">
-                    <div class="card-icon">🎯</div>
-                    <h3>Cálculo de Retiro</h3>
-                    <p>Estimá cuánto capital necesitás para retirarte y cuánto tiempo puede sostenerse según tu estilo de vida.</p>
-                    <a href="https://dalamy.github.io/calculadora-de-retiro/" target="_blank" class="tool-button">Abrir herramienta</a>
-                </div>
-
-                <!-- Compro o Alquilo -->
-                <div class="tool-card">
-                    <div class="card-icon">🏠</div>
-                    <h3>¿Compro o alquilo?</h3>
-                    <p>Compará escenarios financieros entre comprar una propiedad o alquilar e invertir la diferencia.</p>
-                    <a href="tools/compro-o-alquilo.html" class="tool-button">Abrir herramienta</a>
-                </div>
-
-                <!-- Inflación -->
-                <div class="tool-card">
-                    <div class="card-icon">📊</div>
-                    <h3>Inflación - Visualización</h3>
-                    <p>Visualizá la inflación a lo largo del tiempo para entender la pérdida de poder adquisitivo.</p>
-                    <a href="https://www.platamia.com.ar/public/historicos" class="tool-button">Abrir herramienta</a>
-                </div>
-
-                <!-- Conversor de Inflación -->
-                <div class="tool-card">
-                    <div class="card-icon">💱</div>
-                    <h3>Conversor de Inflación</h3>
-                    <p>Convertí valores del pasado a precios actuales considerando inflación en pesos o dólares.</p>
-                    <a href="https://www.platamia.com.ar/public/conversor-inflacion" target="_blank" class="tool-button">Abrir herramienta</a>
-                </div>
-
-                <!-- Money Flow System -->
-                <div class="tool-card">
-                    <div class="card-icon">💸</div>
-                    <h3>Money Flow System</h3>
-                    <p>Mapeá el recorrido de tu dinero para visualizar ingresos, salidas y puntos de mejora dentro de tu sistema financiero.</p>
-                    <a href="https://dalamy.github.io/MoneyFlowSystem/" target="_blank" class="tool-button">Abrir herramienta</a>
-                </div>
-
-                <!-- Fondos Management -->
-                <div class="tool-card">
-                    <div class="card-icon">🗂️</div>
-                    <h3>Fondos Management</h3>
-                    <p>Organizá y seguí tus fondos por objetivo para asignar mejor cada peso según horizonte, prioridad y uso esperado.</p>
-                    <a href="https://dalamy.github.io/fondos-management/" target="_blank" class="tool-button">Abrir herramienta</a>
-                </div>
-
+                    <div class="feature-action">Calculá tu Coast FIRE <span aria-hidden="true">→</span></div>
+                </a>
             </div>
-        </div>
-    </section>
+        </section>
+        <section class="herramientas" id="herramientas" aria-labelledby="herramientasTitulo">
+            <div class="container">
+                <div class="section-heading"><div><p class="eyebrow">TU CAJA DE HERRAMIENTAS</p><h2 id="herramientasTitulo">¿Qué querés construir?</h2></div><p>Cada decisión tiene su herramienta.<br>Elegí por dónde empezar.</p></div>
+                <div id="toolDiscovery" class="tool-discovery" hidden>
+                    <div class="filter-group" role="group" aria-label="Filtrar herramientas por objetivo">
+                        <button type="button" class="filter-button" data-filter="todas" aria-pressed="true">Todas</button>
+                        <button type="button" class="filter-button" data-filter="organizar" aria-pressed="false">Organizarme</button>
+                        <button type="button" class="filter-button" data-filter="invertir" aria-pressed="false">Invertir</button>
+                        <button type="button" class="filter-button" data-filter="retiro" aria-pressed="false">Planificar mi retiro</button>
+                        <button type="button" class="filter-button" data-filter="decidir" aria-pressed="false">Tomar decisiones</button>
+                    </div>
+                    <div class="search-field"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><label for="toolSearch" class="sr-only">Buscar una herramienta</label><input type="search" id="toolSearch" placeholder="Buscar herramienta…" autocomplete="off" aria-controls="toolsGrid"></div>
+                </div>
+                <p id="toolCount" class="tool-count" role="status" aria-live="polite">9 herramientas para diseñar tu sistema financiero</p>
+                <div class="tools-grid" id="toolsGrid">
+                    <article class="tool-card featured" data-category="organizar" aria-labelledby="plataTitulo">
+                        <div class="card-top"><span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg></span><span class="badge">Herramienta principal</span></div>
+                        <p class="card-category">TU DÍA A DÍA</p><h3 id="plataTitulo">Plata Mía</h3>
+                        <p>Conocé a dónde va tu dinero y organizá tus finanzas. Registro manual, sin conexión a tus bancos.</p>
+                        <a href="https://web.platamia.com.ar" target="_blank" rel="noopener noreferrer" class="tool-button">Organizá tu dinero <span aria-hidden="true">↗</span><span class="sr-only"> (abre en otra pestaña)</span></a>
+                    </article>
+                    <article class="tool-card" data-category="invertir" aria-labelledby="inversionTitulo">
+                        <div class="card-top"><span class="card-icon icon-blue"><svg class="icon" aria-hidden="true"><use href="#i-growth"/></svg></span><span class="card-location">Herramienta externa ↗</span></div>
+                        <p class="card-category">HACÉ CRECER TU CAPITAL</p><h3 id="inversionTitulo">Interés compuesto</h3>
+                        <p>Proyectá el crecimiento de una inversión con tu capital inicial, aportes mensuales y rendimiento esperado.</p>
+                        <a href="https://dalamy.github.io/inversioninterescompuesto/" target="_blank" rel="noopener noreferrer" class="tool-button">Simulá tu inversión <span aria-hidden="true">↗</span><span class="sr-only"> (abre en otra pestaña)</span></a>
+                    </article>
+                    <article class="tool-card card-coast" data-category="retiro invertir" aria-labelledby="coastTitulo">
+                        <div class="card-top"><span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg></span><span class="badge badge-new">Nuevo</span></div>
+                        <p class="card-category">DEJÁ QUE EL TIEMPO TRABAJE</p><h3 id="coastTitulo">Coast FIRE</h3>
+                        <p>Calculá cuánto necesitás invertir hoy para llegar a tu retiro sin nuevos aportes. Compará dos escenarios.</p>
+                        <a href="tools/coast-fire.html" class="tool-button">Calculá tu Coast FIRE <span aria-hidden="true">→</span></a>
+                    </article>
+                    <article class="tool-card" data-category="retiro" aria-labelledby="retiroTitulo">
+                        <div class="card-top"><span class="card-icon icon-lilac"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span><span class="card-location">Herramienta externa ↗</span></div>
+                        <p class="card-category">TU PRÓXIMO CAPÍTULO</p><h3 id="retiroTitulo">Cálculo de retiro</h3>
+                        <p>Estimá el capital que necesitás para jubilarte y cuánto tiempo podría sostener tu estilo de vida.</p>
+                        <a href="https://dalamy.github.io/calculadora-de-retiro/" target="_blank" rel="noopener noreferrer" class="tool-button">Proyectá tu retiro <span aria-hidden="true">↗</span><span class="sr-only"> (abre en otra pestaña)</span></a>
+                    </article>
+                    <article class="tool-card" data-category="decidir" aria-labelledby="viviendaTitulo">
+                        <div class="card-top"><span class="card-icon icon-sand"><svg class="icon" aria-hidden="true"><use href="#i-house"/></svg></span><span class="card-location">Calculadora</span></div>
+                        <p class="card-category">UNA DECISIÓN GRANDE</p><h3 id="viviendaTitulo">¿Compro o alquilo?</h3>
+                        <p>Compará el patrimonio de comprar una propiedad con el de alquilar e invertir la diferencia.</p>
+                        <a href="tools/compro-o-alquilo.html" class="tool-button">Compará escenarios <span aria-hidden="true">→</span></a>
+                    </article>
+                    <article class="tool-card" data-category="decidir" aria-labelledby="inflacionTitulo">
+                        <div class="card-top"><span class="card-icon icon-blue"><svg class="icon" aria-hidden="true"><use href="#i-bars"/></svg></span><span class="card-location">Herramienta externa ↗</span></div>
+                        <p class="card-category">ENTENDÉ EL CONTEXTO</p><h3 id="inflacionTitulo">Inflación histórica</h3>
+                        <p>Explorá la evolución de los precios y entendé cómo cambia el poder de compra de tu dinero.</p>
+                        <a href="https://www.platamia.com.ar/public/historicos" target="_blank" rel="noopener noreferrer" class="tool-button">Explorá la inflación <span aria-hidden="true">↗</span><span class="sr-only"> (abre en otra pestaña)</span></a>
+                    </article>
+                    <article class="tool-card" data-category="decidir" aria-labelledby="conversorTitulo">
+                        <div class="card-top"><span class="card-icon icon-sand"><svg class="icon" aria-hidden="true"><use href="#i-exchange"/></svg></span><span class="card-location">Herramienta externa ↗</span></div>
+                        <p class="card-category">PONÉ LOS NÚMEROS EN PERSPECTIVA</p><h3 id="conversorTitulo">Conversor de inflación</h3>
+                        <p>Llevá un monto de un momento a otro para comparar valores en pesos o dólares con más contexto.</p>
+                        <a href="https://www.platamia.com.ar/public/conversor-inflacion" target="_blank" rel="noopener noreferrer" class="tool-button">Convertí un monto <span aria-hidden="true">↗</span><span class="sr-only"> (abre en otra pestaña)</span></a>
+                    </article>
+                    <article class="tool-card" data-category="organizar" aria-labelledby="flujoTitulo">
+                        <div class="card-top"><span class="card-icon icon-lilac"><svg class="icon" aria-hidden="true"><use href="#i-flow"/></svg></span><span class="card-location">Herramienta externa ↗</span></div>
+                        <p class="card-category">DALE UN RECORRIDO A TU DINERO</p><h3 id="flujoTitulo">Money Flow System</h3>
+                        <p>Mapeá tus ingresos y salidas para descubrir cómo se mueve tu dinero y dónde podés mejorar.</p>
+                        <a href="https://dalamy.github.io/MoneyFlowSystem/" target="_blank" rel="noopener noreferrer" class="tool-button">Visualizá tu flujo <span aria-hidden="true">↗</span><span class="sr-only"> (abre en otra pestaña)</span></a>
+                    </article>
+                    <article class="tool-card" data-category="organizar invertir" aria-labelledby="fondosTitulo">
+                        <div class="card-top"><span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg></span><span class="card-location">Herramienta externa ↗</span></div>
+                        <p class="card-category">UN FONDO PARA CADA OBJETIVO</p><h3 id="fondosTitulo">Fondos Management</h3>
+                        <p>Separá tus fondos por objetivo, prioridad y horizonte. Asignale un propósito a cada parte de tu capital.</p>
+                        <a href="https://dalamy.github.io/fondos-management/" target="_blank" rel="noopener noreferrer" class="tool-button">Organizá tus fondos <span aria-hidden="true">↗</span><span class="sr-only"> (abre en otra pestaña)</span></a>
+                    </article>
+                </div>
+                <div id="toolEmpty" class="empty-state" hidden><h3>No encontramos esa herramienta</h3><p>Probá con otra palabra o volvé a explorar todas las opciones.</p><button type="button" id="resetFilters" class="secondary-button">Ver todas las herramientas</button></div>
+            </div>
+        </section>
+        <section class="concepto" id="concepto" aria-labelledby="conceptoTitulo">
+            <div class="container">
+                <div class="section-heading"><div><p class="eyebrow">EL ENFOQUE</p><h2 id="conceptoTitulo">El dinero no se administra.<br>Se diseña.</h2></div><p>Así como una casa necesita planos, tus finanzas también. Empezá por entender dónde estás y elegí hacia dónde querés ir.</p></div>
+                <div class="principles-grid">
+                    <div class="principle"><span>01 / ORDENÁ</span><h3>Conocé tu punto de partida.</h3><p>Hacé visible lo que entra, lo que sale y lo que tenés. La claridad es la base de tu sistema.</p></div>
+                    <div class="principle"><span>02 / PROYECTÁ</span><h3>Dale forma a tus objetivos.</h3><p>Explorá escenarios y entendé cómo influyen tus aportes, el tiempo y el rendimiento.</p></div>
+                    <div class="principle"><span>03 / DECIDÍ</span><h3>Construí con intención.</h3><p>Compará alternativas y elegí con información. Tu mejor plan es el que tiene sentido para vos.</p></div>
+                </div>
+            </div>
+        </section>
     </main>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p class="footer-disclaimer">
-                Herramientas educativas. No constituyen asesoramiento financiero.
-            </p>
-            <div class="footer-links">
-                <a href="https://web.platamia.com.ar" target="_blank">Plata Mía</a>
-            </div>
-        </div>
-    </footer>
-
-    <script src="js/main.js"></script>
+    <footer class="footer"><div class="container footer-layout"><div><p class="footer-brand">Arquitectura del Dinero<span class="status-dot" aria-hidden="true"></span></p><p class="footer-tagline">Diseñá un sistema. Construí tu libertad.</p></div><div class="footer-right"><p class="footer-disclaimer">Herramientas educativas. Los resultados son estimaciones<br>y no constituyen asesoramiento financiero.</p><a href="https://web.platamia.com.ar" target="_blank" rel="noopener noreferrer">Conocé Plata Mía ↗<span class="sr-only"> (abre en otra pestaña)</span></a></div></div></footer>
+    <script src="js/main.js?v=20261213"></script>
 </body>
 </html>
